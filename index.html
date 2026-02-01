@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Letter For You 💌</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd1dc, #ff9eb8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* ENVELOPE */
+.envelope {
+  width: 280px;
+  height: 190px;
+  background: #ff6f91;
+  position: relative;
+  cursor: pointer;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  transition: transform 0.4s;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+/* FLAP — FIXED */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ff4d6d;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  transform-origin: top;
+  transition: transform 0.9s ease, opacity 0.5s ease;
+  z-index: 1;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  opacity: 0;
+  z-index: 0;
+}
+
+/* CARD */
+.card {
+  position: absolute;
+  width: 320px;
+  padding: 30px;
+  background: white;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  transform: translateY(40px) scale(0.8);
+  opacity: 0;
+  transition: all 1s ease;
+  z-index: 2;
+}
+
+.envelope.open .card {
+  transform: translateY(-240px) scale(1);
+  opacity: 1;
+}
+
+h1 {
+  color: #ff4d6d;
+  margin: 15px 0 10px;
+}
+
+p {
+  color: #ff7b9c;
+  margin-bottom: 20px;
+}
+
+/* PHOTO */
+.photo-frame {
+  position: relative;
+  margin-bottom: 20px;
+  padding: 8px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffb6c1, #ff6f91);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.photo-frame img {
+  width: 100%;
+  border-radius: 14px;
+  display: block;
+}
+
+.caption {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  background: rgba(255,255,255,0.85);
+  color: #ff4d6d;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* BUTTONS */
+.buttons {
+  position: relative;
+  height: 60px;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: #eee;
+  color: #999;
+  position: absolute;
+  left: 170px;
+}
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: float 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openEnvelope()">
+  <div class="flap"></div>
+
+  <div class="card">
+    <div class="photo-frame">
+      <img src="us.jpg" alt="us together">
+      <span class="caption">us 💞</span>
+    </div>
+
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>I made this just for you 🥺💌</p>
+
+    <div class="buttons">
+      <button id="yes" onclick="yesClick()">YES 💕</button>
+      <button id="no">no 🙃</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openEnvelope() {
+  document.querySelector('.envelope').classList.add('open');
+}
+
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200;
+  const y = Math.random() * 40;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+function yesClick() {
+  document.body.innerHTML =
+    "<h1 style='color:white;font-size:50px;'>I KNEW IT 💖💖💖</h1>";
+}
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.top = "100vh";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
